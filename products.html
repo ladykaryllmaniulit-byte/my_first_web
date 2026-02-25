@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karyll Luxe Collective – Products</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+  <style>
+    /* ----------  Base & layout  ---------- */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+      background:#C4A484;color:#333}
+    a{color:#d4a373;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* ----------  Header / Nav  ---------- */
+    header{
+      background:#483C32;color:#fff;display:flex;align-items:center;
+      justify-content:space-between;padding:1rem 2rem;position:sticky;top:0;z-index:100}
+    header h1{margin:0;display:flex;align-items:center;font-size:1.8rem}
+    .logo{width:150px;height:auto;margin-right:10px}
+    nav ul{list-style:none;display:flex;gap:1.3rem;margin:0;padding:0}
+    nav ul li a{color:#fff;font-weight:600;padding:.4rem .7rem;border-radius:4px;
+      transition:background-color .3s}
+    nav ul li a:hover,nav ul li a.active{background:#0D0D0D}
+    .menu-toggle{font-size:1.8rem;background:none;border:none;color:#fff;
+      display:none;cursor:pointer}
+    nav ul.show{display:block;position:absolute;top:65px;right:2rem;background:#1e1e1e;
+      padding:1rem;border-radius:8px}
+    nav ul.show li{margin-bottom:.8rem}
+
+    /* ----------  Main / Products  ---------- */
+    main{max-width:960px;margin:3rem auto;padding:0 1rem;background:#fff;
+      box-shadow:0 5px 15px rgba(0,0,0,.07);border-radius:10px;text-align:center}
+    main h2{color:#d4a373;margin-bottom:.5rem}
+    main p{color:#555;margin-bottom:2rem;font-size:1.1rem}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+    .product-card{
+      background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;
+      box-shadow:0 4px 8px rgba(214,40,40,.1);text-align:center;transition:box-shadow .3s}
+    .product-card:hover{box-shadow:0 6px 15px rgba(214,40,40,.3)}
+    .product-card img{width:100%;height:180px;object-fit:contain;border-radius:6px;
+      margin-bottom:1rem;max-width:220px;margin-inline:auto}
+    .product-card h3{margin:.5rem 0;color:#d4a373 }
+    .product-card p{font-size:.95rem;color:#666;min-height:50px}
+    .product-card strong{display:block;margin-top:.5rem;font-size:1.1rem;color:#1e1e1e}
+    .btn{
+      margin-top:8px;background:#0D0D0D;color:#fff;border:none;padding:.5rem 1.2rem;
+      border-radius:20px;cursor:pointer;font-weight:600;transition:background-color .3s}
+    .btn:hover{background:#d4a373}
+
+    /* ----------  Footer  ---------- */
+    footer{
+      background:#483C32;color:#fff;padding:2rem 1rem 2rem 2rem;margin-top:4rem;
+      display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.9rem}
+    footer p{margin:0 0 1rem 0}
+    footer .col{max-width:320px;margin-bottom:1.5rem}
+    footer .col h4{margin-bottom:.8rem;font-size:1.1rem;color:#ff7b00}
+    footer .icon i{font-size:1.2rem;margin-right:12px;color:#fff;cursor:pointer;
+      transition:color .3s}
+    footer .icon i:hover{color:#ff7b00}
+    footer .row img{height:50px;margin-right:10px;cursor:pointer}
+    footer img{max-width:100%;height:auto;width:150px;margin-top:1rem}
+
+    /* ----------  Modal  ---------- */
+    .modal-overlay{
+      position:fixed;inset:0;width:100vw;height:100vh;background:rgba(0,0,0,.5);
+      display:none;justify-content:center;align-items:center;z-index:1000}
+    .modal-overlay.show{display:flex}
+    .modal{
+      background:#fff;border-radius:10px;padding:1.5rem 2rem;max-width:400px;width:90%;
+      box-shadow:0 8px 20px rgba(0,0,0,.3);position:relative;text-align:left}
+    .modal h3{margin-top:0;color:#d62828;text-align:center}
+    .close-btn{position:absolute;top:10px;right:15px;background:none;border:none;
+      font-size:1.5rem;cursor:pointer;color:#888;transition:color .3s}
+    .close-btn:hover{color:#d62828}
+    .modal label{display:block;margin:10px 0 5px;font-weight:600}
+    .modal select,
+    .modal input[type=text]{
+      width:100%;padding:8px;border:1px solid #ccc;border-radius:5px;font-size:1rem}
+    .payment-methods label{font-weight:normal;cursor:pointer}
+    .payment-methods input[type=radio]{margin-right:8px;cursor:pointer}
+    .payment-info{margin-top:10px;font-weight:600;color:#1e1e1e;text-align:center}
+    .confirm-btn{
+      background:#d62828;color:#fff;border:none;padding:.7rem 1.4rem;border-radius:25px;
+      font-weight:700;cursor:pointer;margin-top:15px;width:100%;font-size:1.1rem;
+      transition:background-color .3s}
+    .confirm-btn:hover{background:#a61c1c}
+
+    /* ----------  Responsive tweaks  ---------- */
+    @media(max-width:768px){
+      nav ul{display:none;flex-direction:column;width:180px}
+      .menu-toggle{display:block}
+      footer{flex-direction:column;align-items:center;text-align:center}
+      footer .col{max-width:none}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><img src="logo.png" alt="Sports Shoes" class="logo"> Karyll Luxe Collective</h1>
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Our Services</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Karyll Luxe Collective</h2>
+    <p>“Iconic luxury with refined craftsmanship — designed for elegance, structure, and everyday sophistication.”</p>
+
+    <div class="product-grid">
+      <div class="product-card" id="bag1-card">
+        <img id="bag1-png" src="bag1.jpg" alt="Bag">
+        <h3>Capucines Mini Black with Gold</h3>
+        <p>The bag features a structured Taurillon leather body for enhanced durability and shape retention, ensuring long-lasting elegance.</p>
+        <strong>₱330,000</strong>
+        <button class="btn order-btn"
+                data-product="bag1"
+                data-price="330k"
+                data-sizes="">Order Now</button>
+      </div>
+
+
+      <div class="product-card" id="oil-card">
+        <img id="oil-img" src="bag2.jpg" alt="Bag 2">
+        <h3>Capucines Mini White/Silver version</h3>
+        <p>The bag incorporates a rigid frame construction to maintain its architectural silhouette, enhancing overall structural stability.</p>
+        <strong>₱330,000 </strong>
+        <button class="btn order-btn"
+                data-product="Bag2"
+                data-price="330k"
+                data-sizes="">Order Now</button>
+      </div>
+
+
+      <div class="product-card" id="bag">
+        <img id="bag-img" src="bag3.jpg" alt="Bag">
+        <h3>Speedy Bandoulière Multicolor</h3>
+        <p>The bag utilizes coated canvas material for lightweight durability and resistance to daily wear. Reinforced leather trim enhances corner protection and structural integrity.</p>
+        <strong>₱130,000</strong>
+        <button class="btn order-btn"
+                data-product="Bag3"
+                data-price="130k"
+                data-sizes="">Order Now</button>
+      </div>
+
+
+      <div class="product-card" id="Bag">
+        <img id="gloves-img" src="bag4.jpg" alt="bag">
+        <h3>Light Blue Quilted Leather Chanel 22 Mini</h3>
+        <p>The interwoven leather-and-chain strap enhances durability and allows versatile shoulder or crossbody styling.</p>
+        <strong>₱324,000</strong>
+        <button class="btn order-btn"
+                data-product="bag4"
+                data-price="324k"
+                data-sizes="">Order Now</button>
+      </div>
+
+
+      <div class="product-card" id="bag-card">
+        <img id="battery-img" src="bag5.jpg" alt="bag">
+        <h3>White Shearling (Fur) Chanel 22 Mini</h3>
+        <p>The bag incorporates plush shearling material, creating a textured statement finish while retaining the classic quilted structure underneath.</p>
+        <strong>₱371,800</strong>
+        <button class="btn order-btn"
+                data-product="bag5"
+                data-price="371k"
+                data-sizes="">Order Now</button>
+      </div>
+
+
+      <div class="product-card" id="bag-card">
+        <img id="bag6-img" src="bag6.jpg" alt="bag">
+        <h3>White Quilted Leather Chanel 22 Mini</h3>
+        <p>The bag utilizes smooth quilted leather panels for a refined, structured profile. A bold CC clasp reinforces both security and heritage aesthetics.</p>
+        <strong>₱445,000 </strong>
+        <button class="btn order-btn"
+                data-product="bag6"
+                data-price="445k"
+                data-sizes="">Order Now</button>
+      </div>
+
+      <div class="product-card" id="bag-card">
+        <img id="bag7-img" src="bag7.jpg" alt="bag">
+        <h3>Louis Vuitton Capucines Mini (Quilted Leather) </h3>
+        <p>The bag features a structured leather body with reinforced side panels, maintaining its architectural silhouette even when fully loaded.</p>
+        <strong>₱270,000 </strong>
+        <button class="btn order-btn"
+                data-product="bag7"
+                data-price="270k"
+                data-sizes="">Order Now</button>
+      </div>
+      <div class="product-card" id="bag8-card">
+        <img id="bag8-img" src="bag8.jpg" alt="bag">
+        <h3>Louis Vuitton Trio Messenger (Monogram Eclipse)</h3>
+        <p>The bag features a modular three-pouch construction, allowing detachable compartments for customizable storage and versatility.</p>
+        <strong>₱135,000 </strong>
+        <button class="btn order-btn"
+                data-product="bag8"
+                data-price="135k"
+                data-sizes="">Order Now</button>
+      </div>
+
+      <div class="product-card" id="bag-card">
+        <img id="bag9-img" src="bag9.jpg" alt="bag">
+        <h3>Louis Vuitton Pochette Kasai (Leather Wristlet)</h3>
+        <p>The pouch features a zippered main compartment with reinforced stitching, ensuring secure storage of documents and essentials.</p>
+        <strong>₱55,000 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>
+      <div class="product-card" id="bag-card">
+        <img id="bag10-img" src="bag10,jpg.png" alt="bag">
+        <h3>Louis Vuitton Felicie Pochette Monogram Empreinte Leather - Black</h3>
+        <p>The pouch features a zippered main compartment with reinforced stitching, ensuring secure storage of documents and essentials.</p>
+        <strong>₱122,055.76 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>
+      <div class="product-card" id="bag-card">
+        <img id="bag11-img" src="bag11.jpg" alt="bag">
+        <h3>Pre-Loved Louis Vuitton Pico S-lock taurillon monogram Handbag taurillon leather off white 2WAY</h3>
+        <p>Elegant and compact, the Louis Vuitton Pico S-Lock handbag is crafted from luxurious Taurillon leather with the iconic Monogram embossing. This sophisticated off-white piece blends timeless design with modern versatility.</p>
+        <strong>₱187,782.70 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>
+       <div class="product-card" id="bag-card">
+        <img id="bag12-img" src="bag12.jpg" alt="bag">
+        <h3>Louis Vuitton 2021-2025 Monogram Eclipse Trio Messenger Bag - Black</h3>
+        <p>A sleek and functional everyday piece, the Monogram Eclipse Trio Messenger Bag combines modern design with signature style. Crafted from Monogram Eclipse coated canvas in black and grey tones, this versatile bag offers both practicality and luxury appeal.</p>
+        <strong>₱109,414 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>
+        <div class="product-card" id="bag-card">
+        <img id="bag13-img" src="bag13.jpg" alt="bag">
+        <h3>Louis Vuitton - Keepall Bandoulière 50 - Monogram</h3>
+        <p>A timeless travel essential, the Keepall Bandoulière 50 in classic Monogram canvas embodies effortless luxury and practicality. Designed for stylish travel, this iconic duffle offers generous space while remaining cabin-friendly for most airlines.</p>
+        <strong>₱414,251.12 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>
+        <div class="product-card" id="bag-card">
+        <img id="bag14-img" src="bag14.jpg" alt="bag">
+        <h3>Louis Vuitton 2021 Avenue Monogram Messenger Bag - Brown</h3>
+        <p>A sleek and contemporary everyday bag, the Avenue Messenger in classic Monogram canvas offers both style and functionality. Designed for modern city wear, this lightweight crossbody bag is perfect for daily essentials while maintaining a refined luxury look.</p>
+        <strong>₱114,571.21 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>    
+       <div class="product-card" id="bag-card">
+        <img id="bag15-img" src="bag15.jpg" alt="bag">
+        <h3>LOUIS VUITTON Amazon Messenger NoirN40357 Damier Ebene Canvas Giant Monogram</h3>
+        <p>A modern reinterpretation of a classic silhouette, the Amazon Messenger N40357 features the bold Damier Ebene canvas accented with Giant Monogram detailing. Compact yet functional, this crossbody bag is perfect for everyday city wear.</p>
+        <strong>₱80,515.63 </strong>
+        <button class="btn order-btn"
+                data-product="bag9"
+                data-price="55k"
+                data-sizes="">Order Now</button>
+      </div>    
+    </div>
+  </section>
+</main>
+
+<!-- ----------  Order Modal  ---------- -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close-btn" id="close-modal" aria-label="Close modal">&times;</button>
+    <h3>Order Bag</h3>
+
+    <p id="product-name"></p>
+    <p><strong>Total Price: ₱<span id="total-price"></span></strong></p>
+
+    <label for="size-select">Bag Type / Variant:</label>
+    <select id="size-select"></select>
+
+    <div class="payment-methods" style="margin-top:10px">
+      <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label><br>
+      <label><input type="radio" name="payment" value="paymaya"> PayMaya</label><br>
+      <label><input type="radio" name="payment" value="gcash"> GCash</label>
+    </div>
+
+    <div id="paymaya-info" class="payment-info" style="display:none">
+      PayMaya Number: <strong>09488153915</strong>
+    </div>
+    <div id="gcash-info" class="payment-info" style="display:none">
+      GCash Number: <strong>09488153915</strong>
+    </div>
+
+    <label id="address-label" for="address-input">Delivery Address:</label>
+    <input type="text" id="address-input" placeholder="Enter your delivery address" required>
+
+    <button class="confirm-btn" id="confirm-order">Confirm Bag Order</button>
+  </div>
+</div>
+
+<footer>
+  <div class="col">
+    <h4>Contact</h4>
+    <p><strong>Address:</strong> Samsoville Dau, Mabalacat, Pampanga</p>
+    <p><strong>Phone:</strong> 09488153915</p>
+    <p><strong>Hours:</strong> Mon–Sat 8 AM – 7 PM</p>
+    <div class="follow">
+      <h4>Follow us</h4>
+      <div class="icon">
+        <i class="fab fa-facebook-f" title="Facebook"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+        <i class="fab fa-tiktok" title="TikTok"></i>
+        <i class="fab fa-youtube" title="YouTube"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ----------  JavaScript  ---------- -->
+<script>
+  /*  Nav toggle  */
+  document.getElementById('menu-toggle').addEventListener('click',()=>{
+    document.querySelector('nav ul').classList.toggle('show');
+  });
+
+  /* ----------  Order modal  ---------- */
+  const modal=document.getElementById('order-modal');
+  const sizeSelect=document.getElementById('size-select');
+  const productNameEl=document.getElementById('product-name');
+  const totalPriceEl=document.getElementById('total-price');
+  let currentProduct='',currentPrice='';
+
+  /* open modal */
+  document.querySelectorAll('.order-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      currentProduct=btn.dataset.product;
+      currentPrice=btn.dataset.price;
+      const sizes=btn.dataset.sizes.split(',');
+
+      /* populate bag variant dropdown */
+      sizeSelect.innerHTML=sizes.map(s=>`<option value="${s.trim()}">${s.trim()}</option>`).join('');
+      productNameEl.textContent=currentProduct;
+      totalPriceEl.textContent=parseInt(currentPrice).toLocaleString();
+
+      /* reset payment + address */
+      document.querySelector('input[value="cod"]').checked=true;
+      document.getElementById('paymaya-info').style.display='none';
+      document.getElementById('gcash-info').style.display='none';
+      document.getElementById('address-input').value='';
+      document.getElementById('address-label').style.display='block';
+      document.getElementById('address-input').style.display='block';
+      modal.classList.add('show');
+    });
+  });
+
+  /* close modal */
+  document.getElementById('close-modal').addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{ if(e.target===modal){modal.classList.remove('show')} });
+
+  /* payment method toggle */
+  document.querySelectorAll('input[name="payment"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const pay = r.value,
+            pm = document.getElementById('paymaya-info'),
+            gc = document.getElementById('gcash-info'),
+            addrLbl = document.getElementById('address-label'),
+            addrInp = document.getElementById('address-input');
+
+      pm.style.display = pay === 'paymaya' ? 'block' : 'none';
+      gc.style.display = pay === 'gcash' ? 'block' : 'none';
+      addrLbl.style.display = 'block';
+      addrInp.style.display = 'block';
+    });
+  });
+
+  /* confirm order */
+  document.getElementById('confirm-order').addEventListener('click', () => {
+    const pay = document.querySelector('input[name="payment"]:checked').value;
+    const addr = document.getElementById('address-input').value.trim();
+    if (!addr) {
+      alert('Please enter your delivery address.');
+      return;
+    }
+    const variant = sizeSelect.value;
+    alert(
+`Thank you for your bag purchase!
+Product: ${currentProduct}
+Variant: ${variant}
+Price: ₱${parseInt(currentPrice).toLocaleString()}
+Payment: ${pay.toUpperCase()}
+Deliver to: ${addr}`
+    );
+    modal.classList.remove('show');
+  });
+</script>
+</body>
+</html>

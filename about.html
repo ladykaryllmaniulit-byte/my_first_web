@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us - Karyll Luxe Collective</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>
+    <img src="logo.png" alt="Sports Shoes" class="logo"> Karyll Luxe Collective
+  </h1>
+
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="about" style="padding: 2rem;">
+    <h2 style="color: #d4a373;">About Karyll Luxe Collective</h2>
+    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; max-width: 800px; margin: 1rem auto;">
+      At <strong>Karyll Luxe Collective</strong>,we live and breathe timeless elegance and modern luxury. Founded by passionate fashion enthusiasts and style curators, our mission is to provide premium-quality designer bags crafted for women who value sophistication, confidence, and individuality.
+    </p>
+
+    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; max-width: 800px; margin: 1rem auto;">
+     With a keen eye for detail and a deep appreciation for fine craftsmanship, we offer carefully selected collections featuring structured silhouettes, luxurious materials, refined hardware, and statement designs. Each piece is chosen to complement your lifestyle—whether for everyday elegance, special occasions, or bold fashion statements.
+    </p>
+
+    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; max-width: 800px; margin: 1rem auto;">
+     Our dedicated team is here to help you find the perfect bag that reflects your personality and enhances your style with effortless grace.Discover the beauty of luxury with Karyll Luxe Collective—where quality, style, and confidence come together.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="col">
+    <h4>Contact</h4>
+    <p><strong>Address:</strong>Samsoville Dau Mabalacat Pampanga</p>
+    <p><strong>Phone:</strong> 09488153915</p>
+    <p><strong>Hours:</strong> Mon to Sat, 8 AM – 7 PM</p>
+    <div class="follow">
+      <h4>Follow us</h4>
+      <div class="icon">
+        <i class="fab fa-facebook-f" title="Facebook"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+        <i class="fab fa-tiktok" title="TikTok"></i>
+        <i class="fab fa-youtube" title="YouTube"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggleButton = document.getElementById('menu-toggle');
+  const navMenu = document.querySelector('nav ul');
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
